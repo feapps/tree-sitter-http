@@ -219,3 +219,28 @@ Accept: application/json
         value: (value))
       (res_redirect
         path: (path)))))
+
+
+===============================================
+Multiline query params with commented out lines
+===============================================
+
+GET https://example.com/get
+    ?page=1
+    # &page_size=10
+    &sort=asc
+    // &offset=0
+Accept: application/json
+
+---
+
+(document
+  (section
+  request: (request
+    method: (method)
+    url: (target_url
+      (comment)
+      (comment))
+    header: (header
+      name: (header_entity)
+      value: (value)))))

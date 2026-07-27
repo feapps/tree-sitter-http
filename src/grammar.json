@@ -603,8 +603,47 @@
                 "flags": "u"
               },
               {
-                "type": "SYMBOL",
-                "name": "_target_url_line"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "TOKEN",
+                      "content": {
+                        "type": "PREC",
+                        "value": 6,
+                        "content": {
+                          "type": "SEQ",
+                          "members": [
+                            {
+                              "type": "CHOICE",
+                              "members": [
+                                {
+                                  "type": "STRING",
+                                  "value": "#"
+                                },
+                                {
+                                  "type": "STRING",
+                                  "value": "//"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "PATTERN",
+                              "value": "[^\\n\\r]*"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "named": true,
+                    "value": "comment"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_target_url_line"
+                  }
+                ]
               }
             ]
           }

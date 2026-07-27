@@ -7,6 +7,7 @@ const PREC = {
     RAW_BODY: 3,
     GRAPQL_JSON_PREFIX: 4,
     COMMENT_PREFIX: 5,
+    URL_COMMENT: 6,
     REQ_SEPARATOR: 9,
 };
 
@@ -18,6 +19,12 @@ const LINE_TAIL = token(seq(/.*/, NL));
 const ESCAPED = token(/\\[^\n\r]/);
 const COMMENT_PREFIX = token(
     prec(PREC.COMMENT_PREFIX, choice(/#\s*/, /\/\/\s*/)),
+);
+// Comment on a continuation line of a multiline target URL, i.e. a commented
+// out query param. Unlike COMMENT_PREFIX + LINE_TAIL it stops before the
+// newline, which stays part of the URL's line separator.
+const URL_COMMENT = token(
+    prec(PREC.URL_COMMENT, seq(choice("#", "//"), /[^\n\r]*/)),
 );
 
 module.exports = grammar({
@@ -104,8 +111,20 @@ module.exports = grammar({
 
         _target_url_line: ($) =>
             repeat1(choice(WORD_CHAR, PUNCTUATION, $.variable, WS)),
+        // A continuation line that only holds a comment (a query param commented
+        // out) is kept as a `comment` child instead of being swallowed as URL
+        // text, so editors can highlight it as a comment.
         target_url: ($) =>
-            seq($._target_url_line, repeat(seq(NL, WS, $._target_url_line))),
+            seq(
+                $._target_url_line,
+                repeat(
+                    seq(
+                        NL,
+                        WS,
+                        choice(alias(URL_COMMENT, $.comment), $._target_url_line),
+                    ),
+                ),
+            ),
 
         status_code: (_) => /[1-5]\d{2}/,
         status_text: (_) =>
