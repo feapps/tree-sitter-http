@@ -244,3 +244,26 @@ Accept: application/json
     header: (header
       name: (header_entity)
       value: (value)))))
+
+
+=========================================
+Multiline query params indented with tabs
+=========================================
+
+GET https://example.com/get
+	?page=1
+	# &page_size=10
+	&sort=asc
+Accept: application/json
+
+---
+
+(document
+  (section
+  request: (request
+    method: (method)
+    url: (target_url
+      (comment))
+    header: (header
+      name: (header_entity)
+      value: (value)))))

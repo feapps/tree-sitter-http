@@ -15,12 +15,12 @@
     },
     "PUNCTUATION": {
       "type": "PATTERN",
-      "value": "[^\\n\\r\\p{Z}\\p{L}\\p{N}]",
+      "value": "[^\\n\\r\\t\\p{Z}\\p{L}\\p{N}]",
       "flags": "u"
     },
     "WS": {
       "type": "PATTERN",
-      "value": "\\p{Zs}+",
+      "value": "[\\t\\p{Zs}]+",
       "flags": "u"
     },
     "NL": {
@@ -230,7 +230,7 @@
                   "members": [
                     {
                       "type": "PATTERN",
-                      "value": "\\p{Zs}+",
+                      "value": "[\\t\\p{Zs}]+",
                       "flags": "u"
                     },
                     {
@@ -249,7 +249,7 @@
                         "value": 1,
                         "content": {
                           "type": "PATTERN",
-                          "value": "\\p{Zs}+",
+                          "value": "[\\t\\p{Zs}]+",
                           "flags": "u"
                         }
                       }
@@ -324,7 +324,7 @@
                 "value": 1,
                 "content": {
                   "type": "PATTERN",
-                  "value": "\\p{Zs}+",
+                  "value": "[\\t\\p{Zs}]+",
                   "flags": "u"
                 }
               }
@@ -546,7 +546,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "[^\\n\\r\\p{Z}\\p{L}\\p{N}]",
+            "value": "[^\\n\\r\\t\\p{Z}\\p{L}\\p{N}]",
             "flags": "u"
           },
           {
@@ -555,7 +555,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "\\p{Zs}+",
+            "value": "[\\t\\p{Zs}]+",
             "flags": "u"
           }
         ]
@@ -599,7 +599,7 @@
               },
               {
                 "type": "PATTERN",
-                "value": "\\p{Zs}+",
+                "value": "[\\t\\p{Zs}]+",
                 "flags": "u"
               },
               {
@@ -768,7 +768,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "\\p{Zs}+",
+            "value": "[\\t\\p{Zs}]+",
             "flags": "u"
           },
           {
@@ -777,7 +777,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "\\p{Zs}+",
+            "value": "[\\t\\p{Zs}]+",
             "flags": "u"
           },
           {
@@ -864,7 +864,7 @@
                   },
                   {
                     "type": "PATTERN",
-                    "value": "\\p{Zs}+",
+                    "value": "[\\t\\p{Zs}]+",
                     "flags": "u"
                   }
                 ]
@@ -890,7 +890,7 @@
                 "members": [
                   {
                     "type": "PATTERN",
-                    "value": "\\p{Zs}+",
+                    "value": "[\\t\\p{Zs}]+",
                     "flags": "u"
                   },
                   {
@@ -1033,7 +1033,7 @@
           "members": [
             {
               "type": "PATTERN",
-              "value": "\\p{Zs}+",
+              "value": "[\\t\\p{Zs}]+",
               "flags": "u"
             },
             {
@@ -1055,7 +1055,7 @@
                 "value": 1,
                 "content": {
                   "type": "PATTERN",
-                  "value": "\\p{Zs}+",
+                  "value": "[\\t\\p{Zs}]+",
                   "flags": "u"
                 }
               }
@@ -1131,7 +1131,7 @@
           "members": [
             {
               "type": "PATTERN",
-              "value": "\\p{Zs}+",
+              "value": "[\\t\\p{Zs}]+",
               "flags": "u"
             },
             {
@@ -1152,7 +1152,7 @@
           "members": [
             {
               "type": "PATTERN",
-              "value": "\\p{Zs}+",
+              "value": "[\\t\\p{Zs}]+",
               "flags": "u"
             },
             {
@@ -1182,7 +1182,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "\\p{Zs}+",
+          "value": "[\\t\\p{Zs}]+",
           "flags": "u"
         },
         {
@@ -1246,7 +1246,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "\\p{Zs}+",
+          "value": "[\\t\\p{Zs}]+",
           "flags": "u"
         },
         {
@@ -1400,7 +1400,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "\\p{Zs}+",
+          "value": "[\\t\\p{Zs}]+",
           "flags": "u"
         },
         {
@@ -1463,7 +1463,7 @@
           "members": [
             {
               "type": "PATTERN",
-              "value": "\\p{Zs}+",
+              "value": "[\\t\\p{Zs}]+",
               "flags": "u"
             },
             {
@@ -1485,7 +1485,7 @@
                 "value": 1,
                 "content": {
                   "type": "PATTERN",
-                  "value": "\\p{Zs}+",
+                  "value": "[\\t\\p{Zs}]+",
                   "flags": "u"
                 }
               }
@@ -1625,7 +1625,7 @@
                 },
                 {
                   "type": "PATTERN",
-                  "value": "\\p{Zs}+",
+                  "value": "[\\t\\p{Zs}]+",
                   "flags": "u"
                 },
                 {
@@ -1768,7 +1768,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "\\p{Zs}+",
+          "value": "[\\t\\p{Zs}]+",
           "flags": "u"
         },
         {
@@ -1862,7 +1862,7 @@
                       "members": [
                         {
                           "type": "PATTERN",
-                          "value": "\\p{Zs}+",
+                          "value": "[\\t\\p{Zs}]+",
                           "flags": "u"
                         },
                         {
@@ -2250,7 +2250,7 @@
             },
             {
               "type": "PATTERN",
-              "value": "[^\\n\\r\\p{Z}\\p{L}\\p{N}]",
+              "value": "[^\\n\\r\\t\\p{Z}\\p{L}\\p{N}]",
               "flags": "u"
             },
             {
@@ -2280,7 +2280,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "[^\\n\\r\\p{Z}\\p{L}\\p{N}]",
+            "value": "[^\\n\\r\\t\\p{Z}\\p{L}\\p{N}]",
             "flags": "u"
           },
           {
@@ -2289,7 +2289,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "\\p{Zs}+",
+            "value": "[\\t\\p{Zs}]+",
             "flags": "u"
           }
         ]
@@ -2303,7 +2303,7 @@
           "members": [
             {
               "type": "PATTERN",
-              "value": "\\p{Zs}+",
+              "value": "[\\t\\p{Zs}]+",
               "flags": "u"
             },
             {

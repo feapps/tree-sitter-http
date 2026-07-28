@@ -12,8 +12,13 @@ const PREC = {
 };
 
 const WORD_CHAR = /[\p{L}\p{N}]/u;
-const PUNCTUATION = /[^\n\r\p{Z}\p{L}\p{N}]/u;
-const WS = /\p{Zs}+/u;
+// A tab is \p{Cc}, not \p{Z}, so it has to be listed explicitly on both sides:
+// without it WS rejects tab-indented lines and PUNCTUATION eats the tab as if
+// it were part of the text. That breaks every tab-indented file, most visibly
+// on multiline query strings, where each continuation line then parses as a
+// section of its own instead of continuing the URL.
+const PUNCTUATION = /[^\n\r\t\p{Z}\p{L}\p{N}]/u;
+const WS = /[\t\p{Zs}]+/u;
 const NL = token(choice("\n", "\r", "\r\n", "\0"));
 const LINE_TAIL = token(seq(/.*/, NL));
 const ESCAPED = token(/\\[^\n\r]/);
